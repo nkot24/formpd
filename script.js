@@ -1,8 +1,9 @@
 function loadJoke() {
+  cardEl = document.getElementById("card");
   cardEl.classList.add('hidden');
 
   try {
-    const response = fetch('https://official-joke-api.appspot.com/random_joke');
+    const response = fetch('https://v2.jokeapi.dev/joke/Any?blacklistFlags=racist&type=twopart');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = response.json();
@@ -16,5 +17,5 @@ function loadJoke() {
     '❗️ Something went wrong. Please try again.';
   }
 }
-
+btn = document.getElementById("newJokeBtn");
 btn.addEventListener('submit', loadJoke());
